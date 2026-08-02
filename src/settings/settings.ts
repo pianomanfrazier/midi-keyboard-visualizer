@@ -18,6 +18,10 @@ export type AppSettings = {
   borderless: boolean;
   obsMode: boolean;
   settingsVisible: boolean;
+  windowWidth: number | null;
+  windowHeight: number | null;
+  windowX: number | null;
+  windowY: number | null;
 };
 
 export const RANGE_PRESETS: Record<Exclude<RangePreset, "custom">, readonly [number, number]> = {
@@ -43,6 +47,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
   borderless: false,
   obsMode: false,
   settingsVisible: true,
+  windowWidth: null,
+  windowHeight: null,
+  windowX: null,
+  windowY: null,
 };
 
 const STORAGE_KEY = "midi-keyboard-visualizer.settings.v1";
@@ -75,6 +83,10 @@ export function validateSettings(value: unknown): AppSettings {
     borderless: validBoolean(value.borderless, false),
     obsMode: validBoolean(value.obsMode, false),
     settingsVisible: validBoolean(value.settingsVisible, true),
+    windowWidth: optionalNumber(value.windowWidth),
+    windowHeight: optionalNumber(value.windowHeight),
+    windowX: optionalNumber(value.windowX),
+    windowY: optionalNumber(value.windowY),
   };
 }
 
@@ -117,4 +129,8 @@ function validNumber(value: unknown, min: number, max: number, fallback: number)
 
 function validColor(value: unknown, fallback: string): string {
   return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+}
+
+function optionalNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : null;
 }
