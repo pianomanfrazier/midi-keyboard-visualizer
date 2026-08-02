@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SETTINGS, loadSettings, validateSettings } from "./settings";
+
+describe("settings", () => {
+  it("uses defaults for malformed data", () => {
+    expect(validateSettings(null)).toEqual(DEFAULT_SETTINGS);
+    expect(loadSettings({ getItem: () => "not json" })).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it("keeps valid fields and normalizes ranges", () => {
+    const settings = validateSettings({
+      rangePreset: "custom",
+      rangeStart: 100,
+      rangeEnd: 24,
+      highlightColor: "#abcdef",
+      highlightOpacity: 0.5,
+      middleCOctave: 5,
+    });
+    expect(settings.rangeStart).toBe(24);
+    expect(settings.rangeEnd).toBe(100);
+    expect(settings.highlightColor).toBe("#abcdef");
+    expect(settings.highlightOpacity).toBe(0.5);
+    expect(settings.middleCOctave).toBe(5);
+  });
+
+  it("rejects invalid colors, opacity, and notes", () => {
+    const settings = validateSettings({ highlightColor: "red", highlightOpacity: 2, rangeStart: -1 });
+    expect(settings.highlightColor).toBe(DEFAULT_SETTINGS.highlightColor);
+    expect(settings.highlightOpacity).toBe(DEFAULT_SETTINGS.highlightOpacity);
+    expect(settings.rangeStart).toBe(DEFAULT_SETTINGS.rangeStart);
+  });
+});
