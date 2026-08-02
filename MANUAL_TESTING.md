@@ -1,10 +1,10 @@
 # Manual Testing
 
-These checks require a physical MIDI keyboard, a Linux desktop session, and OBS. Automated tests do not verify hardware or capture behavior.
+Run these checks on both Linux Mint and Windows before release. They require a physical MIDI keyboard and OBS; automated tests do not verify hardware or capture behavior.
 
 ## Preparation
 
-1. Install the Linux packages listed in `README.md`, including `libasound2-dev`.
+1. Install the prerequisites for the current platform listed in `README.md`. Linux also requires `libasound2-dev`.
 2. Connect one USB MIDI keyboard.
 3. Start the native application with `npm run tauri dev`.
 4. Keep a terminal visible for native startup and recoverable-error messages.
@@ -61,4 +61,4 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 
 ## Record results
 
-Record the Linux Mint version, desktop environment, display server (X11 or Wayland), OBS version, capture source type, MIDI keyboard model, and any failed step when reporting an issue.
+Record the operating-system version, OBS version, capture source type, MIDI keyboard model, and any failed step when reporting an issue. On Linux, also record the desktop environment and display server (X11 or Wayland).

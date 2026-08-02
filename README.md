@@ -78,18 +78,14 @@ TypeScript application state
 HTML/CSS piano keyboard
 ```
 
-## Initial Platform Support
+## Platform Support
 
-The initial development target is:
+Version 1 targets:
 
 * Linux Mint
+* Windows 10 and 11
 
-The architecture should remain portable to:
-
-* Windows
-* macOS
-
-Only Linux behavior is expected to be tested during the initial implementation.
+Every change is validated on Linux and Windows in CI. Native MIDI hardware and OBS capture still require the platform-specific checks in [`MANUAL_TESTING.md`](./MANUAL_TESTING.md). The architecture remains portable to macOS, but macOS is not currently a tested target.
 
 ## Prerequisites
 
@@ -140,6 +136,10 @@ sudo apt install libasound2-dev
 
 System package names can vary by Linux distribution and Tauri version.
 
+### Windows dependencies
+
+Install the Windows prerequisites documented by Tauri, including Microsoft C++ Build Tools, WebView2, Node.js, and the Rust MSVC toolchain. Windows does not require the Linux ALSA or WebKitGTK packages.
+
 ## Installation
 
 Clone the repository:
@@ -184,6 +184,8 @@ Build the desktop application:
 ```bash
 npm run tauri build
 ```
+
+On Windows, this produces a native installer when run from a Windows shell. The repository CI builds the NSIS installer on `windows-latest` so Windows compilation and packaging failures are caught even when development happens on Linux.
 
 Tauri build artifacts are normally written beneath:
 
@@ -247,6 +249,8 @@ Run the complete application build:
 ```bash
 npm run tauri build
 ```
+
+GitHub Actions runs the same frontend and Rust checks on both Ubuntu and Windows, then builds a Debian package on Linux and an NSIS installer on Windows.
 
 Not every command may exist until the initial project setup is complete. Codex should add the documented scripts during implementation.
 

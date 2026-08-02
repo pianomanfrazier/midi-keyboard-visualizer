@@ -20,8 +20,7 @@
         "transparent": false
       }
     ],
-    "security": { "csp": null },
-    "macOSPrivateApi": true
+    "security": { "csp": null }
   },
   "bundle": {
     "active": true,

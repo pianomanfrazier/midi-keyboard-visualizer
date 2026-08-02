@@ -29,16 +29,14 @@ Do not introduce Vue, React, Svelte, a backend, a database, or a large state-man
 
 Prefer simple, boring, maintainable implementations.
 
-## Supported Platform
+## Supported Platforms
 
-Initial development target:
+Version 1 must support:
 
 * Linux Mint
+* Windows 10 and 11
 
-The architecture should remain portable to:
-
-* Windows
-* macOS
+The architecture should remain portable to macOS.
 
 Do not add platform-specific behavior unless necessary.
 
@@ -490,7 +488,7 @@ These may be considered after version 1 is stable:
 * Click-through overlay mode
 * Multiple saved visual presets
 * OBS browser-source integration
-* Application packages for Windows and macOS
+* Application packages for macOS
 * Configurable minimum and maximum velocity
 * MIDI event diagnostics panel
 
@@ -615,7 +613,7 @@ Version 1 is complete when:
 * The window can be captured cleanly in OBS.
 * Device disconnection does not crash the application.
 * Core MIDI parsing and keyboard-state behavior have automated tests.
-* The Linux build succeeds using documented commands.
+* Linux and Windows builds succeed using documented commands or their native CI runners.
 
 ## Codex Working Instructions
 

@@ -58,7 +58,7 @@ input[type="color"] { width: 100%; min-height: 34px; padding: 2px; border: 1px s
 .white-key:first-child { border-left: 1px solid #69707b; }
 .black-key { position: absolute; z-index: 3; top: 0; height: 62%; border: 1px solid #08090b; border-radius: 0 0 3px 3px; background: #17191d; }
 .black-key::after { border-radius: 0 0 2px 2px; }
-.key-label { position: absolute; z-index: 4; right: 0; bottom: 8px; left: 0; color: #656b75; font-size: clamp(0.48rem, 1.1vw, 0.72rem); text-align: center; }
+.key-label { position: absolute; z-index: 4; right: 0; bottom: 8px; left: 0; color: #555c67; font-size: clamp(0.72rem, 1.35vw, 0.95rem); font-weight: 600; text-align: center; }
 .obs-controls { position: fixed; z-index: 20; top: 8px; right: 8px; display: flex; gap: 6px; opacity: 0; transition: opacity 120ms; }
 .obs-controls:hover, body.obs-mode:hover .obs-controls { opacity: 0.88; }
 .obs-controls[hidden] { display: none; }
