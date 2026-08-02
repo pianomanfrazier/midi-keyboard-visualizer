@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { LogicalPosition, LogicalSize, getCurrentWindow } from "@tauri-apps/api/window";
+import { PhysicalPosition, PhysicalSize, getCurrentWindow } from "@tauri-apps/api/window";
 import { renderKeyboard, updateKeyboard } from "./keyboard/render";
 import { KeyboardState } from "./keyboard/state";
 import type { MidiConnectionStatus, MidiEvent, MidiInputDevice } from "./midi/types";
@@ -291,8 +291,8 @@ async function initializeNativeIntegration(): Promise<void> {
   if (!isTauri()) { await refreshDevices(); return; }
   try {
     const window = getCurrentWindow();
-    if (settings.windowWidth && settings.windowHeight) await window.setSize(new LogicalSize(settings.windowWidth, settings.windowHeight));
-    if (settings.windowX !== null && settings.windowY !== null) await window.setPosition(new LogicalPosition(settings.windowX, settings.windowY));
+    if (settings.windowWidth && settings.windowHeight) await window.setSize(new PhysicalSize(settings.windowWidth, settings.windowHeight));
+    if (settings.windowX !== null && settings.windowY !== null) await window.setPosition(new PhysicalPosition(settings.windowX, settings.windowY));
     await applyWindowSettings();
     await listen<MidiEvent>("midi-event", ({ payload }) => {
       keyboardState.apply(payload);

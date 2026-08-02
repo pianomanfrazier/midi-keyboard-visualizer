@@ -50,6 +50,7 @@ export class KeyboardState {
   private noteOff(note: number, channel: number): void {
     const channels = this.held.get(note);
     const count = channels?.get(channel) ?? 0;
+    if (count === 0) return;
     if (count > 1) {
       channels?.set(channel, count - 1);
       return;

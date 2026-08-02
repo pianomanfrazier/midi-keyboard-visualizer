@@ -27,4 +27,10 @@ describe("KeyboardState", () => {
     state.apply({ type: "note-off", note: 60, velocity: 0, channel: 0 });
     expect(state.activeNotes()).toEqual(new Set([60]));
   });
+
+  it("ignores unmatched note-offs while sustain is active", () => {
+    const state = new KeyboardState();
+    state.apply({ type: "control-change", controller: 64, value: 127, channel: 0 });
+    expect(state.apply({ type: "note-off", note: 72, velocity: 0, channel: 0 })).toEqual(new Set());
+  });
 });

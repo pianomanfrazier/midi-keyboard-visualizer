@@ -6,7 +6,7 @@ The application is designed primarily for piano teaching, livestreaming, and scr
 
 ## Project Status
 
-This project is currently in initial development.
+Version 1 is implemented. Native hardware, compositor transparency, and OBS behavior still require the manual validation documented below.
 
 See:
 
@@ -30,7 +30,7 @@ The application should:
 
 The application does not produce audio and is not intended to replace a DAW, notation editor, or MIDI sequencer.
 
-## Planned Features
+## Version 1 Features
 
 Version 1 includes:
 
@@ -48,6 +48,8 @@ Version 1 includes:
 * OBS presentation mode
 * Borderless and always-on-top window options
 * Automated tests for MIDI parsing and keyboard state
+
+The deterministic test suite can run without MIDI hardware. See [`MANUAL_TESTING.md`](./MANUAL_TESTING.md) for the exact physical-keyboard and OBS acceptance checks.
 
 See [`SPEC.md`](./SPEC.md) for the complete scope.
 
@@ -423,4 +425,3 @@ See [`SPEC.md`](./SPEC.md) before expanding the project scope.
 No license has been selected yet.
 
 Add an appropriate `LICENSE` file before distributing the application publicly.
-
