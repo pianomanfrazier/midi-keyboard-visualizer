@@ -7,6 +7,7 @@ export type AppSettings = {
   rangeEnd: number;
   highlightColor: string;
   highlightOpacity: number;
+  keyboardHeight: number;
   showOctaveLabels: boolean;
   alwaysOnTop: boolean;
   borderless: boolean;
@@ -31,6 +32,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   rangeEnd: 108,
   highlightColor: "#36d399",
   highlightOpacity: 0.92,
+  keyboardHeight: 260,
   showOctaveLabels: true,
   alwaysOnTop: false,
   borderless: false,
@@ -60,6 +62,7 @@ export function validateSettings(value: unknown): AppSettings {
     rangeEnd,
     highlightColor: validColor(value.highlightColor, DEFAULT_SETTINGS.highlightColor),
     highlightOpacity: validNumber(value.highlightOpacity, 0, 1, DEFAULT_SETTINGS.highlightOpacity),
+    keyboardHeight: validNumber(value.keyboardHeight, 120, 360, DEFAULT_SETTINGS.keyboardHeight),
     showOctaveLabels: validBoolean(value.showOctaveLabels, DEFAULT_SETTINGS.showOctaveLabels),
     alwaysOnTop: validBoolean(value.alwaysOnTop, false),
     borderless: validBoolean(value.borderless, false),

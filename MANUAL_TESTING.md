@@ -38,7 +38,7 @@ Run these checks on both Linux Mint and Windows before release. They require a p
 6. Confirm MIDI note 60 is labeled C4.
 7. Hide and show octave labels.
 8. Change highlight color and opacity on both white and black pressed keys.
-9. Resize and fullscreen the app; confirm the keyboard keeps a practical capped height rather than stretching vertically.
+9. Adjust keyboard height from 120 to 360 px. Resize and fullscreen the app; confirm the selected height remains stable rather than stretching vertically.
 10. Place and resize the ordinary window, restart the app, and confirm range, colors, label visibility, window position, and window size restore exactly.
 11. Enter fullscreen, exit the app, and relaunch it. Confirm the last ordinary window size and position restore instead of the fullscreen geometry.
 

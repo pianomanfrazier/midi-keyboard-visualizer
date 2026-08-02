@@ -206,6 +206,7 @@ Provide settings for:
 * Visible keyboard range
 * Pressed-key highlight color
 * Highlight opacity
+* Keyboard height
 * Show or hide octave labels
 * Always-on-top behavior
 * Show or hide the settings panel
@@ -248,6 +249,7 @@ Remember:
 * Selected MIDI device identifier or name
 * Window size
 * Window position when practical
+* Keyboard height
 * Visible keyboard range
 * Highlight color
 * Highlight opacity

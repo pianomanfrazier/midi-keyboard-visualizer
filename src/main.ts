@@ -54,6 +54,9 @@ app.innerHTML = `
         <label>Last MIDI note <input id="range-end" type="number" min="0" max="127" /></label>
         <label>Highlight <input id="highlight-color" type="color" /></label>
         <label>Opacity <input id="highlight-opacity" type="range" min="0.25" max="1" step="0.01" /></label>
+        <label>Keyboard height <input id="keyboard-height" type="range" min="120" max="360" step="10" />
+          <output id="keyboard-height-value"></output>
+        </label>
       </div>
       <div class="checks">
         <label><input id="show-labels" type="checkbox" /> Octave labels</label>
@@ -80,6 +83,7 @@ const keyboard = requiredElement<HTMLElement>("#keyboard");
 
 function render(): void {
   document.body.classList.toggle("obs-mode", settings.obsMode);
+  document.documentElement.style.setProperty("--keyboard-height", `${settings.keyboardHeight}px`);
   requiredElement<HTMLElement>("#settings-panel").hidden = !settings.settingsVisible || settings.obsMode;
   requiredElement<HTMLElement>("#obs-controls").hidden = !settings.obsMode;
   requiredElement<HTMLElement>("#settings-toggle").textContent = settings.settingsVisible ? "Hide settings" : "Show settings";
@@ -95,6 +99,8 @@ function syncControls(): void {
   setValue("#range-end", settings.rangeEnd);
   setValue("#highlight-color", settings.highlightColor);
   setValue("#highlight-opacity", settings.highlightOpacity);
+  setValue("#keyboard-height", settings.keyboardHeight);
+  requiredElement<HTMLOutputElement>("#keyboard-height-value").value = `${settings.keyboardHeight} px`;
   setChecked("#show-labels", settings.showOctaveLabels);
   setChecked("#always-on-top", settings.alwaysOnTop);
   setChecked("#borderless", settings.borderless);
@@ -200,6 +206,7 @@ function bindControls(): void {
   bindNumber("#range-end", (value) => { settings = { ...settings, rangeEnd: Math.max(value, settings.rangeStart) }; });
   bindString("#highlight-color", (value) => { settings = { ...settings, highlightColor: value }; });
   bindNumber("#highlight-opacity", (value) => { settings = { ...settings, highlightOpacity: value }; });
+  bindNumber("#keyboard-height", (value) => { settings = { ...settings, keyboardHeight: value }; });
   bindCheck("#show-labels", (value) => { settings = { ...settings, showOctaveLabels: value }; });
   bindCheck("#always-on-top", (value) => { settings = { ...settings, alwaysOnTop: value }; void applyWindowSettings(); });
   bindCheck("#borderless", (value) => { settings = { ...settings, borderless: value }; void applyWindowSettings(); });
