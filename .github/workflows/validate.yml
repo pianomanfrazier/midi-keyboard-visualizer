@@ -36,6 +36,13 @@ jobs:
       - name: Build Linux package
         if: runner.os == 'Linux'
         run: npm run tauri build -- --bundles deb
+      - name: Upload Linux package
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v6
+        with:
+          name: midi-keyboard-visualizer-linux-deb
+          path: src-tauri/target/release/bundle/deb/*.deb
+          if-no-files-found: error
       - name: Build Windows installer
         if: runner.os == 'Windows'
         run: npm run tauri build -- --bundles nsis
