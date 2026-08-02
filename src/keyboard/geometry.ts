@@ -28,10 +28,10 @@ export function generateKeyboardRange(start: number, end: number): PianoKey[] {
   });
 }
 
-export function midiNoteName(note: number, middleCOctave = 4): string {
+export function midiNoteName(note: number): string {
   const names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
   const pitchClass = normalizedPitchClass(note);
-  const octave = Math.floor(note / 12) - 1 + (middleCOctave - 4);
+  const octave = Math.floor(note / 12) - 1;
   return `${names[pitchClass]}${octave}`;
 }
 

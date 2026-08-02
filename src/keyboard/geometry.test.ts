@@ -17,9 +17,9 @@ describe("keyboard geometry", () => {
     ]);
   });
 
-  it("names MIDI notes with configurable middle-C conventions", () => {
+  it("names MIDI notes using MIDI note 60 as middle C4", () => {
     expect(midiNoteName(60)).toBe("C4");
-    expect(midiNoteName(61, 3)).toBe("C♯3");
-    expect(midiNoteName(72, 5)).toBe("C6");
+    expect(midiNoteName(61)).toBe("C♯4");
+    expect(midiNoteName(72)).toBe("C5");
   });
 });

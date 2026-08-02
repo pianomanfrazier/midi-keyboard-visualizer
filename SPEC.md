@@ -100,7 +100,6 @@ Version 1 must support:
 * Note On
 * Note Off
 * Note On with velocity zero as Note Off
-* Sustain pedal using MIDI Control Change 64
 * All 16 MIDI channels
 
 Normalize incoming events before sending them to the frontend.
@@ -125,15 +124,9 @@ type MidiControlEvent = {
 
 The application does not need to display MIDI channel information in the primary interface.
 
-### Sustain Behavior
+### Physical Key Behavior
 
-When sustain is active:
-
-* Released notes remain visually highlighted
-* Sustained notes are cleared when the sustain pedal is released
-* Notes physically held when the pedal is released remain highlighted
-
-Track physical key state separately from sustained visual state.
+Highlight only notes whose keys are physically depressed. Sustain-pedal messages must not keep released notes highlighted, because the display is intended to teach fingering rather than visualize sounding notes.
 
 ### Piano Keyboard
 
@@ -145,7 +138,7 @@ The keyboard must:
 
 * Display white and black keys with realistic relative placement
 * Highlight notes immediately when Note On is received
-* Remove highlights correctly after Note Off and sustain processing
+* Remove highlights immediately after Note Off
 * Scale horizontally with the application window
 * Remain visually usable at common OBS capture sizes
 * Avoid layout movement when notes are pressed
@@ -189,21 +182,11 @@ Labels should:
 * Remain readable in OBS
 * Be hidden through a setting if desired
 
-MIDI octave naming differs between applications. Provide a configurable octave-number offset.
-
-Default convention:
+Use the standard convention:
 
 ```text
 MIDI note 60 = C4
 ```
-
-Provide presets that allow MIDI note 60 to be labeled:
-
-* C3
-* C4
-* C5
-
-Store the selected convention in application settings.
 
 ### Highlight Appearance
 
@@ -215,10 +198,6 @@ Settings must include:
 
 * Highlight color
 * Highlight opacity
-* Optional velocity-sensitive intensity
-* Optional short release fade
-
-Version 1 may default velocity-sensitive intensity and release fade to disabled.
 
 Pressed keys must remain unmistakably visible regardless of whether the underlying key is white or black.
 
@@ -229,7 +208,6 @@ Provide settings for:
 * Visible keyboard range
 * Pressed-key highlight color
 * Highlight opacity
-* Octave-label convention
 * Show or hide octave labels
 * Background mode
 * Always-on-top behavior
@@ -283,7 +261,6 @@ Remember:
 * Visible keyboard range
 * Highlight color
 * Highlight opacity
-* Octave-label convention
 * Background mode
 * Custom background color
 * OBS mode preferences
@@ -458,11 +435,10 @@ Keep MIDI parsing logic in pure functions where possible.
 Add tests for:
 
 * MIDI note-to-note-name conversion
-* Octave-offset handling
 * White-key detection
 * Black-key detection
 * Keyboard-range generation
-* Sustain state transitions
+* Physical key-state transitions
 * Simultaneous repeated Note On and Note Off behavior
 * Settings validation and defaults
 
@@ -474,7 +450,7 @@ Document manual tests for:
 * Playing individual notes
 * Playing chords
 * Rapid repetition
-* Sustain pedal behavior
+* Physical key behavior while the sustain pedal is used
 * Device disconnect and reconnect
 * Changing highlight color
 * Switching keyboard ranges
@@ -618,8 +594,8 @@ Implement the project in this order:
 4. Parse and emit Note On and Note Off events.
 5. Render a fixed 88-key keyboard.
 6. Highlight pressed keys.
-7. Add sustain-pedal handling.
-8. Add octave labels and octave-offset settings.
+7. Ignore sustain-pedal state when rendering released notes.
+8. Add standard octave labels.
 9. Add highlight-color configuration.
 10. Add configurable keyboard ranges.
 11. Persist settings.
@@ -638,10 +614,10 @@ Version 1 is complete when:
 * Available MIDI input devices can be listed and selected.
 * A connected physical MIDI keyboard drives the on-screen keyboard in real time.
 * Note On and Note Off behavior is correct.
-* Sustain-pedal behavior is correct.
+* Sustain-pedal messages do not keep released notes highlighted.
 * The keyboard defaults to A0–C8.
 * Every visible C key can display an octave label.
-* The octave-label convention is configurable.
+* MIDI note 60 is labeled C4.
 * The pressed-key highlight color is configurable.
 * Settings survive an application restart.
 * OBS mode hides configuration controls.
@@ -668,4 +644,3 @@ Do not implement future features unless explicitly requested.
 When a requirement is ambiguous, choose the simplest behavior consistent with the primary OBS visualization use case.
 
 Do not replace native MIDI input with Web MIDI without explicit approval.
-

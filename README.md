@@ -21,7 +21,7 @@ The application should:
 * Receive live input from a connected MIDI keyboard
 * Display an 88-key piano keyboard
 * Highlight pressed notes with minimal latency
-* Support sustain-pedal behavior
+* Show the keys the player is physically pressing, independent of the sustain pedal
 * Label C keys by octave
 * Allow the key highlight color to be customized
 * Provide a clean OBS presentation mode
@@ -37,11 +37,10 @@ Version 1 includes:
 * Native MIDI device detection
 * MIDI input-device selection
 * Note On and Note Off handling
-* Sustain-pedal support
 * Responsive piano keyboard display
 * 88-, 76-, and 61-key range presets
 * Custom keyboard ranges
-* Configurable C-key octave labels
+* Standard C-key octave labels
 * Configurable pressed-key color
 * Configurable background
 * Saved local preferences
@@ -291,34 +290,19 @@ Version 1 supports:
 * Note On
 * Note Off
 * Note On with velocity zero as Note Off
-* Sustain pedal using MIDI Control Change 64
 * MIDI channels 1 through 16
 
 The application does not initially provide MIDI channel filtering.
 
-When sustain is active:
-
-* Released keys remain highlighted
-* Sustained notes clear when the pedal is released
-* Notes still physically held remain highlighted
+The display highlights only keys that are physically held. Sustain-pedal messages do not keep released keys highlighted.
 
 ## Octave Labels
 
-MIDI octave naming differs between applications and manufacturers.
-
-The default convention is:
+Octave labels use the standard convention:
 
 ```text
 MIDI note 60 = C4
 ```
-
-The application should allow note 60 to be labeled as:
-
-* C3
-* C4
-* C5
-
-This setting changes labels only. It does not alter incoming MIDI note numbers.
 
 ## Repository Structure
 
@@ -388,7 +372,7 @@ Manual testing should cover:
 * Single notes
 * Chords
 * Repeated notes
-* Sustain pedal behavior
+* Physical key behavior while using the sustain pedal
 * Device disconnection
 * Device reconnection
 * Window resizing

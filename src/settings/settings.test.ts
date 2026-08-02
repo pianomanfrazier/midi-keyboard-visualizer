@@ -14,13 +14,11 @@ describe("settings", () => {
       rangeEnd: 24,
       highlightColor: "#abcdef",
       highlightOpacity: 0.5,
-      middleCOctave: 5,
     });
     expect(settings.rangeStart).toBe(24);
     expect(settings.rangeEnd).toBe(100);
     expect(settings.highlightColor).toBe("#abcdef");
     expect(settings.highlightOpacity).toBe(0.5);
-    expect(settings.middleCOctave).toBe(5);
   });
 
   it("rejects invalid colors, opacity, and notes", () => {

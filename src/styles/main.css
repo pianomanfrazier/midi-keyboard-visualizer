@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f4f5f7;
   background: transparent;
@@ -12,6 +13,8 @@ html, body, #app { width: 100%; min-width: 0; min-height: 100%; margin: 0; }
 body { min-width: 420px; background: var(--app-background); }
 button, input, select { font: inherit; }
 button, select, input[type="number"] { min-height: 34px; border: 1px solid #454b57; border-radius: 6px; color: #edf0f4; background: #242831; }
+select option { color: #edf0f4; background: #242831; }
+select { padding-right: 28px; appearance: none; background-color: #242831; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23edf0f4' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
 button { padding: 6px 12px; cursor: pointer; }
 button:hover { border-color: #737d8e; }
 .primary { border-color: #36d399; color: #0c2019; background: #36d399; font-weight: 700; }
@@ -45,14 +48,13 @@ input[type="color"] { width: 100%; min-height: 34px; padding: 2px; border: 1px s
 .status.connected::before { background: #36d399; }
 .error { color: #ff9d9d; }
 
-.keyboard-stage { display: flex; min-height: 210px; flex: 1; align-items: stretch; overflow: hidden; border: 1px solid rgb(0 0 0 / 45%); background: rgb(10 11 14 / 58%); }
+.keyboard-stage { display: flex; width: 100%; height: clamp(190px, 24vw, 360px); min-height: 190px; flex: 0 0 auto; align-items: stretch; overflow: hidden; border: 1px solid rgb(0 0 0 / 45%); background: rgb(10 11 14 / 58%); }
 .piano-keyboard { position: relative; width: 100%; min-height: 190px; overflow: hidden; user-select: none; }
 .white-keys { display: flex; width: 100%; height: 100%; }
 .black-keys { position: absolute; inset: 0; pointer-events: none; }
 .piano-key { position: relative; }
 .piano-key::after { position: absolute; z-index: 2; inset: 0; opacity: 0; background: var(--highlight-color); content: ""; }
 .piano-key.pressed::after { opacity: var(--highlight-opacity); }
-.release-fade .piano-key::after { transition: opacity 110ms ease-out; }
 .white-key { min-width: 0; flex: 1; border-right: 1px solid #69707b; border-bottom: 1px solid #343943; background: #f3f3f0; }
 .white-key:first-child { border-left: 1px solid #69707b; }
 .black-key { position: absolute; z-index: 3; top: 0; height: 62%; border: 1px solid #08090b; border-radius: 0 0 3px 3px; background: #17191d; }
@@ -62,10 +64,9 @@ input[type="color"] { width: 100%; min-height: 34px; padding: 2px; border: 1px s
 .obs-controls:hover, body.obs-mode:hover .obs-controls { opacity: 0.88; }
 .obs-controls[hidden] { display: none; }
 
-body.obs-mode #app { gap: 0; padding: 0; }
+body.obs-mode #app { justify-content: flex-end; gap: 0; padding: 0; }
 body.obs-mode .app-header, body.obs-mode .settings-panel { display: none; }
-body.obs-mode .keyboard-stage { min-height: 100vh; border: 0; background: transparent; }
-body.settings-hidden .keyboard-stage { min-height: calc(100vh - 105px); }
+body.obs-mode .keyboard-stage { border: 0; background: transparent; }
 body[data-background="transparent"] fieldset { background: rgb(30 33 40 / 96%); }
 
 @media (max-width: 860px) {

@@ -54,14 +54,9 @@ app.innerHTML = `
         <label>Last MIDI note <input id="range-end" type="number" min="0" max="127" /></label>
         <label>Highlight <input id="highlight-color" type="color" /></label>
         <label>Opacity <input id="highlight-opacity" type="range" min="0.25" max="1" step="0.01" /></label>
-        <label>Middle C label
-          <select id="middle-c"><option value="3">C3</option><option value="4">C4</option><option value="5">C5</option></select>
-        </label>
       </div>
       <div class="checks">
         <label><input id="show-labels" type="checkbox" /> Octave labels</label>
-        <label><input id="velocity-sensitive" type="checkbox" /> Velocity intensity</label>
-        <label><input id="release-fade" type="checkbox" /> Short release fade</label>
       </div>
     </fieldset>
     <fieldset>
@@ -92,7 +87,6 @@ const keyboard = requiredElement<HTMLElement>("#keyboard");
 
 function render(): void {
   document.body.classList.toggle("obs-mode", settings.obsMode);
-  document.body.classList.toggle("settings-hidden", !settings.settingsVisible);
   applyBackground(settings.backgroundMode);
   requiredElement<HTMLElement>("#settings-panel").hidden = !settings.settingsVisible || settings.obsMode;
   requiredElement<HTMLElement>("#obs-controls").hidden = !settings.obsMode;
@@ -109,10 +103,7 @@ function syncControls(): void {
   setValue("#range-end", settings.rangeEnd);
   setValue("#highlight-color", settings.highlightColor);
   setValue("#highlight-opacity", settings.highlightOpacity);
-  setValue("#middle-c", settings.middleCOctave);
   setChecked("#show-labels", settings.showOctaveLabels);
-  setChecked("#velocity-sensitive", settings.velocitySensitive);
-  setChecked("#release-fade", settings.releaseFade);
   setValue("#background-mode", settings.backgroundMode);
   setValue("#background-color", settings.backgroundColor);
   setChecked("#always-on-top", settings.alwaysOnTop);
@@ -226,10 +217,7 @@ function bindControls(): void {
   bindNumber("#range-end", (value) => { settings = { ...settings, rangeEnd: Math.max(value, settings.rangeStart) }; });
   bindString("#highlight-color", (value) => { settings = { ...settings, highlightColor: value }; });
   bindNumber("#highlight-opacity", (value) => { settings = { ...settings, highlightOpacity: value }; });
-  bindNumber("#middle-c", (value) => { settings = { ...settings, middleCOctave: value as 3 | 4 | 5 }; });
   bindCheck("#show-labels", (value) => { settings = { ...settings, showOctaveLabels: value }; });
-  bindCheck("#velocity-sensitive", (value) => { settings = { ...settings, velocitySensitive: value }; });
-  bindCheck("#release-fade", (value) => { settings = { ...settings, releaseFade: value }; });
   bindString("#background-mode", (value) => { settings = { ...settings, backgroundMode: value as BackgroundMode }; });
   bindString("#background-color", (value) => { settings = { ...settings, backgroundColor: value }; });
   bindCheck("#always-on-top", (value) => { settings = { ...settings, alwaysOnTop: value }; void applyWindowSettings(); });

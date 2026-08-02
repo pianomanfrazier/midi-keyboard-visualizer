@@ -8,7 +8,6 @@ export function renderKeyboard(container: HTMLElement, settings: AppSettings, st
   const blackWidth = 0.62;
   container.style.setProperty("--white-count", String(whiteCount));
   container.style.setProperty("--highlight-color", settings.highlightColor);
-  container.classList.toggle("release-fade", settings.releaseFade);
   container.innerHTML = `
     <div class="white-keys">
       ${keys.filter((key) => !key.black).map((key) => keyMarkup(key.note, false, settings)).join("")}
@@ -29,8 +28,7 @@ export function updateKeyboard(container: HTMLElement, settings: AppSettings, st
     const note = Number(key.dataset.note);
     const pressed = active.has(note);
     key.classList.toggle("pressed", pressed);
-    const velocityFactor = settings.velocitySensitive ? 0.35 + (state.velocity(note) / 127) * 0.65 : 1;
-    key.style.setProperty("--highlight-opacity", String(settings.highlightOpacity * velocityFactor));
+    key.style.setProperty("--highlight-opacity", String(settings.highlightOpacity));
   });
 }
 
@@ -42,8 +40,8 @@ function keyMarkup(
   width?: number,
 ): string {
   const label = settings.showOctaveLabels && isC(note)
-    ? `<span class="key-label">${midiNoteName(note, settings.middleCOctave)}</span>`
+    ? `<span class="key-label">${midiNoteName(note)}</span>`
     : "";
   const position = left === undefined ? "" : ` style="left:${left}%;width:${width}%"`;
-  return `<div class="piano-key ${black ? "black-key" : "white-key"}" data-note="${note}"${position} aria-label="${midiNoteName(note, settings.middleCOctave)}">${label}</div>`;
+  return `<div class="piano-key ${black ? "black-key" : "white-key"}" data-note="${note}"${position} aria-label="${midiNoteName(note)}">${label}</div>`;
 }

@@ -8,9 +8,6 @@ export type AppSettings = {
   rangeEnd: number;
   highlightColor: string;
   highlightOpacity: number;
-  velocitySensitive: boolean;
-  releaseFade: boolean;
-  middleCOctave: 3 | 4 | 5;
   showOctaveLabels: boolean;
   backgroundMode: BackgroundMode;
   backgroundColor: string;
@@ -37,9 +34,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   rangeEnd: 108,
   highlightColor: "#36d399",
   highlightOpacity: 0.92,
-  velocitySensitive: false,
-  releaseFade: false,
-  middleCOctave: 4,
   showOctaveLabels: true,
   backgroundMode: "normal",
   backgroundColor: "#16181d",
@@ -71,9 +65,6 @@ export function validateSettings(value: unknown): AppSettings {
     rangeEnd,
     highlightColor: validColor(value.highlightColor, DEFAULT_SETTINGS.highlightColor),
     highlightOpacity: validNumber(value.highlightOpacity, 0, 1, DEFAULT_SETTINGS.highlightOpacity),
-    velocitySensitive: validBoolean(value.velocitySensitive, DEFAULT_SETTINGS.velocitySensitive),
-    releaseFade: validBoolean(value.releaseFade, DEFAULT_SETTINGS.releaseFade),
-    middleCOctave: isOneOf(value.middleCOctave, [3, 4, 5] as const) ? value.middleCOctave : 4,
     showOctaveLabels: validBoolean(value.showOctaveLabels, DEFAULT_SETTINGS.showOctaveLabels),
     backgroundMode: isOneOf(value.backgroundMode, ["normal", "transparent", "chroma", "custom"] as const)
       ? value.backgroundMode

@@ -5,7 +5,7 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 ## Preparation
 
 1. Install the Linux packages listed in `README.md`, including `libasound2-dev`.
-2. Connect one USB MIDI keyboard and its sustain pedal.
+2. Connect one USB MIDI keyboard.
 3. Start the native application with `npm run tauri dev`.
 4. Keep a terminal visible for native startup and recoverable-error messages.
 
@@ -19,16 +19,14 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 6. Reconnect the keyboard, wait for the operating system to expose it, and click **Refresh**. Confirm it reconnects.
 7. Start the app with no keyboard attached and confirm it remains usable and reports that no inputs were found.
 
-## Notes and sustain
+## Notes and physical key state
 
 1. Play every key from the keyboard's lowest to highest note individually. Confirm the matching on-screen key highlights only while held.
 2. Play white and black keys and confirm the highlight remains unmistakable on both.
 3. Play three- and six-note chords. Confirm every note appears and releases independently.
 4. Repeat one note rapidly, including overlapping repetitions if the controller can send them. Confirm highlights do not stick or disappear before the final Note Off.
-5. Hold a note, press sustain, release the note, and confirm it remains highlighted.
-6. Release sustain and confirm released notes clear immediately.
-7. While sustain is down, hold one note physically and release another. Release the pedal and confirm only the physically held note remains highlighted.
-8. Play notes on each available MIDI channel (1–16), if the controller supports channel selection. Confirm all channels highlight normally.
+5. Hold the sustain pedal, play and release notes, and confirm released keys stop highlighting even while the pedal remains down.
+6. Play notes on each available MIDI channel (1–16), if the controller supports channel selection. Confirm all channels highlight normally.
 
 ## Keyboard and appearance
 
@@ -37,12 +35,11 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 3. Select 61 keys and confirm the visible range is C2–C7.
 4. Select **Custom**, enter two MIDI note endpoints, and confirm only that inclusive range appears.
 5. Resize the window from narrow to 1920×1080. Confirm white keys divide the width evenly, black keys remain aligned, and pressed notes cause no layout shift.
-6. Switch the middle-C convention among C3, C4, and C5. Confirm C-key labels change without changing which MIDI notes highlight.
+6. Confirm MIDI note 60 is labeled C4.
 7. Hide and show octave labels.
 8. Change highlight color and opacity on both white and black pressed keys.
-9. Enable velocity intensity and play softly and loudly. Confirm the same color varies in intensity.
-10. Enable release fade and confirm release has a short fade without feeling delayed.
-11. Restart the app and confirm range, colors, label settings, window position, and window size restore.
+9. Resize and fullscreen the app; confirm the keyboard keeps a practical capped height rather than stretching vertically.
+10. Restart the app and confirm range, colors, label visibility, window position, and window size restore.
 
 ## Window and OBS mode
 
@@ -61,7 +58,7 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 4. Test **Chroma green** and apply an OBS chroma-key filter. Confirm the keyboard edges key cleanly.
 5. Test **Custom color** and confirm OBS captures the exact selected solid color.
 6. Test **Transparent** with the active Linux compositor and OBS capture method. Record whether transparency is preserved, rendered black, or composited with the desktop; behavior varies by compositor and capture backend.
-7. Play individual notes, chords, rapid repetitions, and sustained notes while watching both the app and OBS preview. Check for missed frames, visible latency, flicker, or layout movement.
+7. Play individual notes, chords, and rapid repetitions while watching both the app and OBS preview. Check for missed frames, visible latency, flicker, or layout movement.
 
 ## Record results
 

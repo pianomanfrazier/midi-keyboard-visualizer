@@ -17,14 +17,14 @@ Required minimum result:
 * Native MIDI input through Rust and `midir`
 * MIDI input enumeration and selection
 * Note On and Note Off handling
-* Sustain pedal handling
+* Physical key highlighting independent of the sustain pedal
 * Responsive 88-key HTML/CSS keyboard
 * Labels on C keys
-* Configurable octave convention
+* Standard octave labels with MIDI note 60 as C4
 * Configurable pressed-key color
 * Locally persisted settings
 * OBS presentation mode
-* Automated tests for MIDI parsing, keyboard geometry, note naming, settings, and sustain state
+* Automated tests for MIDI parsing, keyboard geometry, note naming, settings, and physical key state
 
 Operating rules:
 
@@ -66,4 +66,3 @@ At completion, report:
 * Commands run and results
 * Known limitations
 * Exact hardware tests I need to perform
-
