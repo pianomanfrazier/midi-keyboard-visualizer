@@ -1,6 +1,6 @@
 # Manual Testing
 
-These checks require a physical MIDI keyboard, a Linux desktop session, and OBS. Automated tests do not verify hardware, compositor, or capture behavior.
+These checks require a physical MIDI keyboard, a Linux desktop session, and OBS. Automated tests do not verify hardware or capture behavior.
 
 ## Preparation
 
@@ -39,7 +39,8 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 7. Hide and show octave labels.
 8. Change highlight color and opacity on both white and black pressed keys.
 9. Resize and fullscreen the app; confirm the keyboard keeps a practical capped height rather than stretching vertically.
-10. Restart the app and confirm range, colors, label visibility, window position, and window size restore.
+10. Place and resize the ordinary window, restart the app, and confirm range, colors, label visibility, window position, and window size restore exactly.
+11. Enter fullscreen, exit the app, and relaunch it. Confirm the last ordinary window size and position restore instead of the fullscreen geometry.
 
 ## Window and OBS mode
 
@@ -54,11 +55,9 @@ These checks require a physical MIDI keyboard, a Linux desktop session, and OBS.
 
 1. In OBS, add a **Window Capture** source and select **MIDI Keyboard Visualizer**.
 2. Capture at 1920×1080, then scale the source down in a scene. Confirm key borders, C labels, and highlights remain legible.
-3. Test **Normal** background and confirm the dark solid background is captured.
-4. Test **Chroma green** and apply an OBS chroma-key filter. Confirm the keyboard edges key cleanly.
-5. Test **Custom color** and confirm OBS captures the exact selected solid color.
-6. Test **Transparent** with the active Linux compositor and OBS capture method. Record whether transparency is preserved, rendered black, or composited with the desktop; behavior varies by compositor and capture backend.
-7. Play individual notes, chords, and rapid repetitions while watching both the app and OBS preview. Check for missed frames, visible latency, flicker, or layout movement.
+3. Crop the Window Capture source to the keyboard and place it in a scene.
+4. Restart the application and confirm the existing OBS crop and scene placement still align with the keyboard.
+5. Play individual notes, chords, and rapid repetitions while watching both the app and OBS preview. Check for missed frames, visible latency, flicker, or layout movement.
 
 ## Record results
 

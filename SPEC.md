@@ -209,18 +209,10 @@ Provide settings for:
 * Pressed-key highlight color
 * Highlight opacity
 * Show or hide octave labels
-* Background mode
 * Always-on-top behavior
 * Show or hide the settings panel
 
-Background modes:
-
-* Normal solid background
-* Transparent
-* Chroma green
-* Custom background color
-
-Transparency support may depend on Tauri window configuration and Linux compositor behavior. Implement it where practical without blocking the rest of the application.
+Use a consistent solid application background. OBS users crop the window capture to the keyboard, so chroma-key, transparent, and custom backgrounds are unnecessary.
 
 ### OBS Mode
 
@@ -231,7 +223,7 @@ When OBS mode is active:
 * Hide configuration controls
 * Show only the piano keyboard
 * Remove unnecessary padding
-* Use the selected background mode
+* Keep the keyboard in the same capture position
 * Preserve keyboard scaling
 * Allow exiting OBS mode with a visible hover control or keyboard shortcut
 
@@ -261,10 +253,10 @@ Remember:
 * Visible keyboard range
 * Highlight color
 * Highlight opacity
-* Background mode
-* Custom background color
 * OBS mode preferences
 * Always-on-top setting
+
+Fullscreen transitions must not overwrite the saved ordinary window size or position.
 
 Use a lightweight local settings mechanism.
 
@@ -285,7 +277,6 @@ The configuration view contains:
 * Connection status
 * Keyboard range controls
 * Highlight color picker
-* Background controls
 * Octave-label controls
 * OBS mode button
 * Live keyboard preview
@@ -295,7 +286,7 @@ The configuration view contains:
 The OBS view contains:
 
 * Piano keyboard
-* Selected background
+* Consistent solid background
 * No permanent configuration panel
 
 A small control may appear when the mouse moves over the window.
@@ -600,7 +591,7 @@ Implement the project in this order:
 10. Add configurable keyboard ranges.
 11. Persist settings.
 12. Add OBS presentation mode.
-13. Add background and window options.
+13. Add window and capture-layout options.
 14. Add tests.
 15. Add packaging documentation.
 

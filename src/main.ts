@@ -5,7 +5,7 @@ import { renderKeyboard, updateKeyboard } from "./keyboard/render";
 import { KeyboardState } from "./keyboard/state";
 import type { MidiConnectionStatus, MidiEvent, MidiInputDevice } from "./midi/types";
 import { loadSettings, RANGE_PRESETS, saveSettings } from "./settings/settings";
-import type { BackgroundMode, RangePreset } from "./settings/settings";
+import type { RangePreset } from "./settings/settings";
 import "./styles/main.css";
 
 const app = document.querySelector<HTMLElement>("#app");
@@ -61,13 +61,6 @@ app.innerHTML = `
     </fieldset>
     <fieldset>
       <legend>Display</legend>
-      <div class="control-grid">
-        <label>Background
-          <select id="background-mode"><option value="normal">Normal</option><option value="transparent">Transparent</option>
-            <option value="chroma">Chroma green</option><option value="custom">Custom color</option></select>
-        </label>
-        <label>Custom color <input id="background-color" type="color" /></label>
-      </div>
       <div class="checks">
         <label><input id="always-on-top" type="checkbox" /> Always on top</label>
         <label><input id="borderless" type="checkbox" /> Borderless</label>
@@ -87,7 +80,6 @@ const keyboard = requiredElement<HTMLElement>("#keyboard");
 
 function render(): void {
   document.body.classList.toggle("obs-mode", settings.obsMode);
-  applyBackground(settings.backgroundMode);
   requiredElement<HTMLElement>("#settings-panel").hidden = !settings.settingsVisible || settings.obsMode;
   requiredElement<HTMLElement>("#obs-controls").hidden = !settings.obsMode;
   requiredElement<HTMLElement>("#settings-toggle").textContent = settings.settingsVisible ? "Hide settings" : "Show settings";
@@ -104,13 +96,10 @@ function syncControls(): void {
   setValue("#highlight-color", settings.highlightColor);
   setValue("#highlight-opacity", settings.highlightOpacity);
   setChecked("#show-labels", settings.showOctaveLabels);
-  setValue("#background-mode", settings.backgroundMode);
-  setValue("#background-color", settings.backgroundColor);
   setChecked("#always-on-top", settings.alwaysOnTop);
   setChecked("#borderless", settings.borderless);
   requiredElement<HTMLInputElement>("#range-start").disabled = settings.rangePreset !== "custom";
   requiredElement<HTMLInputElement>("#range-end").disabled = settings.rangePreset !== "custom";
-  requiredElement<HTMLInputElement>("#background-color").disabled = settings.backgroundMode !== "custom";
 }
 
 function renderDeviceControls(): void {
@@ -125,12 +114,6 @@ function renderDeviceControls(): void {
   const error = requiredElement<HTMLElement>("#error-message");
   error.textContent = errorMessage;
   error.hidden = errorMessage.length === 0;
-}
-
-function applyBackground(mode: BackgroundMode): void {
-  const color = mode === "transparent" ? "transparent" : mode === "chroma" ? "#00ff00" : mode === "custom" ? settings.backgroundColor : "#16181d";
-  document.documentElement.style.setProperty("--app-background", color);
-  document.body.dataset.background = mode;
 }
 
 function persistAndRender(): void {
@@ -218,8 +201,6 @@ function bindControls(): void {
   bindString("#highlight-color", (value) => { settings = { ...settings, highlightColor: value }; });
   bindNumber("#highlight-opacity", (value) => { settings = { ...settings, highlightOpacity: value }; });
   bindCheck("#show-labels", (value) => { settings = { ...settings, showOctaveLabels: value }; });
-  bindString("#background-mode", (value) => { settings = { ...settings, backgroundMode: value as BackgroundMode }; });
-  bindString("#background-color", (value) => { settings = { ...settings, backgroundColor: value }; });
   bindCheck("#always-on-top", (value) => { settings = { ...settings, alwaysOnTop: value }; void applyWindowSettings(); });
   bindCheck("#borderless", (value) => { settings = { ...settings, borderless: value }; void applyWindowSettings(); });
   requiredElement("#fullscreen-toggle").addEventListener("click", () => {
@@ -286,8 +267,11 @@ async function initializeNativeIntegration(): Promise<void> {
       keyboardState.apply(payload);
       updateKeyboard(keyboard, settings, keyboardState);
     });
-    await window.onResized(({ payload }) => scheduleWindowSave(payload.width, payload.height));
+    await window.onResized(({ payload }) => {
+      if (!fullscreen) scheduleWindowSave(payload.width, payload.height);
+    });
     await window.onMoved(({ payload }) => {
+      if (fullscreen) return;
       settings = { ...settings, windowX: payload.x, windowY: payload.y };
       scheduleWindowSave();
     });

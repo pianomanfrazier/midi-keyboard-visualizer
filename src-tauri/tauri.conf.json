@@ -17,7 +17,7 @@
         "height": 620,
         "minWidth": 480,
         "minHeight": 300,
-        "transparent": true
+        "transparent": false
       }
     ],
     "security": { "csp": null },

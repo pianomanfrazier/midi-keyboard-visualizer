@@ -6,7 +6,7 @@ The application is designed primarily for piano teaching, livestreaming, and scr
 
 ## Project Status
 
-Version 1 is implemented. Native hardware, compositor transparency, and OBS behavior still require the manual validation documented below.
+Version 1 is implemented. Native hardware and OBS behavior still require the manual validation documented below.
 
 See:
 
@@ -42,7 +42,6 @@ Version 1 includes:
 * Custom keyboard ranges
 * Standard C-key octave labels
 * Configurable pressed-key color
-* Configurable background
 * Saved local preferences
 * OBS presentation mode
 * Borderless and always-on-top window options
@@ -268,20 +267,13 @@ The application should attempt to reconnect to the previously selected MIDI devi
 The simplest OBS workflow is expected to be Window Capture.
 
 1. Launch the application.
-2. Configure the desired keyboard range, color, and background.
+2. Configure the desired keyboard range and highlight color.
 3. Enable OBS mode.
 4. Add a Window Capture source in OBS.
 5. Select the MIDI Keyboard Visualizer window.
 6. Crop and scale the source as needed.
 
-Possible background modes include:
-
-* Normal application background
-* Transparent background
-* Chroma green
-* Custom solid color
-
-Transparent-window behavior may depend on the Linux compositor and OBS capture method.
+The application restores its ordinary window size and position so an OBS window-capture crop remains aligned between launches. Entering fullscreen does not replace the saved capture geometry.
 
 ## MIDI Behavior
 
@@ -377,7 +369,7 @@ Manual testing should cover:
 * Device reconnection
 * Window resizing
 * OBS capture
-* Background transparency
+* Window size, position, and OBS crop alignment after restart
 * Application restart and settings restoration
 
 Codex must not claim that these behaviors were verified unless the required hardware and desktop environment were available.

@@ -2,15 +2,14 @@
   color-scheme: dark;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f4f5f7;
-  background: transparent;
+  background: #16181d;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --app-background: #16181d;
 }
 
 * { box-sizing: border-box; }
 html, body, #app { width: 100%; min-width: 0; min-height: 100%; margin: 0; }
-body { min-width: 420px; background: var(--app-background); }
+body { min-width: 420px; background: #16181d; }
 button, input, select { font: inherit; }
 button, select, input[type="number"] { min-height: 34px; border: 1px solid #454b57; border-radius: 6px; color: #edf0f4; background: #242831; }
 select option { color: #edf0f4; background: #242831; }
@@ -67,7 +66,6 @@ input[type="color"] { width: 100%; min-height: 34px; padding: 2px; border: 1px s
 body.obs-mode #app { justify-content: flex-end; gap: 0; padding: 0; }
 body.obs-mode .app-header, body.obs-mode .settings-panel { display: none; }
 body.obs-mode .keyboard-stage { border: 0; background: transparent; }
-body[data-background="transparent"] fieldset { background: rgb(30 33 40 / 96%); }
 
 @media (max-width: 860px) {
   .settings-panel { grid-template-columns: 1fr; }

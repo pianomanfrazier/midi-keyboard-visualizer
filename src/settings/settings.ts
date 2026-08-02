@@ -1,5 +1,4 @@
 export type RangePreset = "88" | "76" | "61" | "custom";
-export type BackgroundMode = "normal" | "transparent" | "chroma" | "custom";
 
 export type AppSettings = {
   selectedDeviceName: string | null;
@@ -9,8 +8,6 @@ export type AppSettings = {
   highlightColor: string;
   highlightOpacity: number;
   showOctaveLabels: boolean;
-  backgroundMode: BackgroundMode;
-  backgroundColor: string;
   alwaysOnTop: boolean;
   borderless: boolean;
   obsMode: boolean;
@@ -35,8 +32,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   highlightColor: "#36d399",
   highlightOpacity: 0.92,
   showOctaveLabels: true,
-  backgroundMode: "normal",
-  backgroundColor: "#16181d",
   alwaysOnTop: false,
   borderless: false,
   obsMode: false,
@@ -66,10 +61,6 @@ export function validateSettings(value: unknown): AppSettings {
     highlightColor: validColor(value.highlightColor, DEFAULT_SETTINGS.highlightColor),
     highlightOpacity: validNumber(value.highlightOpacity, 0, 1, DEFAULT_SETTINGS.highlightOpacity),
     showOctaveLabels: validBoolean(value.showOctaveLabels, DEFAULT_SETTINGS.showOctaveLabels),
-    backgroundMode: isOneOf(value.backgroundMode, ["normal", "transparent", "chroma", "custom"] as const)
-      ? value.backgroundMode
-      : DEFAULT_SETTINGS.backgroundMode,
-    backgroundColor: validColor(value.backgroundColor, DEFAULT_SETTINGS.backgroundColor),
     alwaysOnTop: validBoolean(value.alwaysOnTop, false),
     borderless: validBoolean(value.borderless, false),
     obsMode: validBoolean(value.obsMode, false),

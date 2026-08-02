@@ -14,11 +14,16 @@ describe("settings", () => {
       rangeEnd: 24,
       highlightColor: "#abcdef",
       highlightOpacity: 0.5,
+      windowWidth: 1200,
+      windowHeight: 640,
+      windowX: 80,
+      windowY: 40,
     });
     expect(settings.rangeStart).toBe(24);
     expect(settings.rangeEnd).toBe(100);
     expect(settings.highlightColor).toBe("#abcdef");
     expect(settings.highlightOpacity).toBe(0.5);
+    expect([settings.windowWidth, settings.windowHeight, settings.windowX, settings.windowY]).toEqual([1200, 640, 80, 40]);
   });
 
   it("rejects invalid colors, opacity, and notes", () => {
