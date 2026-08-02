@@ -43,3 +43,31 @@ platform support, data safety, or the core architecture.
 Never claim that real MIDI hardware, OBS capture, transparency,
 or compositor behavior was verified unless it was actually tested.
 Provide a manual verification checklist instead.
+
+## Git workflow
+
+Commit completed work at meaningful milestones.
+
+Before each commit:
+
+- Run the tests and checks relevant to the changed code.
+- Review `git diff`.
+- Do not commit generated build output, secrets, or unrelated changes.
+- Keep the repository in a buildable state whenever practical.
+
+Use concise imperative commit messages.
+
+Suggested milestones:
+
+1. `Initialize Tauri and TypeScript project`
+2. `Add native MIDI input service`
+3. `Render responsive piano keyboard`
+4. `Connect MIDI events to keyboard state`
+5. `Implement sustain pedal behavior`
+6. `Add display and color settings`
+7. `Add OBS presentation mode`
+8. `Add automated tests and documentation`
+
+Do not squash or rewrite earlier milestone commits unless explicitly asked.
+
+Do not push commits to the remote unless explicitly instructed.
