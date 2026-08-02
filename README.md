@@ -42,6 +42,7 @@ Version 1 includes:
 * Custom keyboard ranges
 * Standard C-key octave labels
 * Configurable pressed-key color
+* Color-blind-friendly blue and vermillion highlight presets
 * Configurable keyboard height
 * Saved local preferences
 * OBS presentation mode

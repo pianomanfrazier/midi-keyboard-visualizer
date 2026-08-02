@@ -30,7 +30,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   rangePreset: "88",
   rangeStart: 21,
   rangeEnd: 108,
-  highlightColor: "#36d399",
+  highlightColor: "#0072b2",
   highlightOpacity: 0.92,
   keyboardHeight: 260,
   showOctaveLabels: true,

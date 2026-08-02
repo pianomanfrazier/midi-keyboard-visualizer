@@ -190,6 +190,8 @@ MIDI note 60 = C4
 
 Provide a color picker for the pressed-key highlight color.
 
+Default to color-blind-friendly blue `#0072B2` and provide color-blind-friendly vermillion `#D55E00` as a quick preset.
+
 Apply the highlight color to both white and black keys while maintaining clear contrast.
 
 Settings must include:

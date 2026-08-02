@@ -5,6 +5,7 @@ describe("settings", () => {
   it("uses defaults for malformed data", () => {
     expect(validateSettings(null)).toEqual(DEFAULT_SETTINGS);
     expect(loadSettings({ getItem: () => "not json" })).toEqual(DEFAULT_SETTINGS);
+    expect(DEFAULT_SETTINGS.highlightColor).toBe("#0072b2");
   });
 
   it("keeps valid fields and normalizes ranges", () => {

@@ -52,7 +52,14 @@ app.innerHTML = `
         </label>
         <label>First MIDI note <input id="range-start" type="number" min="0" max="127" /></label>
         <label>Last MIDI note <input id="range-end" type="number" min="0" max="127" /></label>
-        <label>Highlight <input id="highlight-color" type="color" /></label>
+        <label>Highlight preset
+          <select id="highlight-preset">
+            <option value="#0072b2">Accessible blue</option>
+            <option value="#d55e00">Accessible vermillion</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>Highlight color <input id="highlight-color" type="color" /></label>
         <label>Opacity <input id="highlight-opacity" type="range" min="0.25" max="1" step="0.01" /></label>
         <label>Keyboard height <input id="keyboard-height" type="range" min="120" max="360" step="10" />
           <output id="keyboard-height-value"></output>
@@ -97,6 +104,7 @@ function syncControls(): void {
   setValue("#range-preset", settings.rangePreset);
   setValue("#range-start", settings.rangeStart);
   setValue("#range-end", settings.rangeEnd);
+  setValue("#highlight-preset", highlightPreset(settings.highlightColor));
   setValue("#highlight-color", settings.highlightColor);
   setValue("#highlight-opacity", settings.highlightOpacity);
   setValue("#keyboard-height", settings.keyboardHeight);
@@ -204,6 +212,9 @@ function bindControls(): void {
   });
   bindNumber("#range-start", (value) => { settings = { ...settings, rangeStart: Math.min(value, settings.rangeEnd) }; });
   bindNumber("#range-end", (value) => { settings = { ...settings, rangeEnd: Math.max(value, settings.rangeStart) }; });
+  bindString("#highlight-preset", (value) => {
+    if (value !== "custom") settings = { ...settings, highlightColor: value };
+  });
   bindString("#highlight-color", (value) => { settings = { ...settings, highlightColor: value }; });
   bindNumber("#highlight-opacity", (value) => { settings = { ...settings, highlightOpacity: value }; });
   bindNumber("#keyboard-height", (value) => { settings = { ...settings, keyboardHeight: value }; });
@@ -244,6 +255,10 @@ function setValue(selector: string, value: string | number): void {
 }
 function setChecked(selector: string, value: boolean): void {
   requiredElement<HTMLInputElement>(selector).checked = value;
+}
+function highlightPreset(color: string): string {
+  const normalized = color.toLowerCase();
+  return normalized === "#0072b2" || normalized === "#d55e00" ? normalized : "custom";
 }
 function requiredElement<T extends Element = HTMLElement>(selector: string): T {
   const element = document.querySelector<T>(selector);
