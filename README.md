@@ -12,7 +12,7 @@ See:
 
 * [`SPEC.md`](./SPEC.md) for product requirements and acceptance criteria
 * [`AGENTS.md`](./AGENTS.md) for repository development instructions
-* [`MANUAL_TESTING.md`](./MANUAL_TESTING.md) for hardware and OBS validation steps, once available
+* [`MANUAL_TESTING.md`](./MANUAL_TESTING.md) for hardware and OBS validation steps
 
 ## Goals
 
@@ -322,7 +322,7 @@ This setting changes labels only. It does not alter incoming MIDI note numbers.
 
 ## Repository Structure
 
-The final structure may vary slightly as the application develops.
+The implementation is organized as follows.
 
 ```text
 midi-keyboard-visualizer/
@@ -348,7 +348,6 @@ midi-keyboard-visualizer/
 │       ├── lib.rs
 │       ├── main.rs
 │       └── midi/
-└── tests/
 ```
 
 ## Development Principles

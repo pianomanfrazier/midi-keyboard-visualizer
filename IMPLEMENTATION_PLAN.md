@@ -7,4 +7,4 @@
 - [x] Implement and test sustain and repeated-note behavior
 - [x] Add persistent display, range, color, and label settings
 - [x] Add OBS mode and native window controls
-- [ ] Complete automated tests, documentation, and validation
+- [x] Complete automated tests, documentation, and validation

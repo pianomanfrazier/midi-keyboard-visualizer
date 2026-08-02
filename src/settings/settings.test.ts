@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, loadSettings, validateSettings } from "./settings";
+import { DEFAULT_SETTINGS, loadSettings, saveSettings, validateSettings } from "./settings";
 
 describe("settings", () => {
   it("uses defaults for malformed data", () => {
@@ -28,5 +28,16 @@ describe("settings", () => {
     expect(settings.highlightColor).toBe(DEFAULT_SETTINGS.highlightColor);
     expect(settings.highlightOpacity).toBe(DEFAULT_SETTINGS.highlightOpacity);
     expect(settings.rangeStart).toBe(DEFAULT_SETTINGS.rangeStart);
+  });
+
+  it("loads and saves settings through the supplied storage", () => {
+    let stored = "";
+    saveSettings(DEFAULT_SETTINGS, { setItem: (_key, value) => { stored = value; } });
+    expect(loadSettings({ getItem: () => stored })).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it("remains usable when storage access fails", () => {
+    expect(loadSettings({ getItem: () => { throw new Error("unavailable"); } })).toEqual(DEFAULT_SETTINGS);
+    expect(() => saveSettings(DEFAULT_SETTINGS, { setItem: () => { throw new Error("unavailable"); } })).not.toThrow();
   });
 });
