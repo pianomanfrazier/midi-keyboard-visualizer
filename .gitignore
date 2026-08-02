@@ -7,3 +7,8 @@ src-tauri/target/
 !.env.example
 *.log
 .DS_Store
+node_modules/
+dist/
+src-tauri/target/
+.vite/
+*.log

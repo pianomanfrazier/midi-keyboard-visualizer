@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MIDI Keyboard Visualizer",
+  "version": "0.1.0",
+  "identifier": "app.midikeyboard.visualizer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MIDI Keyboard Visualizer",
+        "width": 1100,
+        "height": 620,
+        "minWidth": 480,
+        "minHeight": 300,
+        "transparent": true
+      }
+    ],
+    "security": { "csp": null },
+    "macOSPrivateApi": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": []
+  }
+}
